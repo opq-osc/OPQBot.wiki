@@ -6,6 +6,7 @@
 启动机器人
 ### func (b *BotManager) Send(sendMsgPack SendMsgPack)
 将要发送的消息递送至发送消息管道，发送消息管道以1s一个的速度处理和发送消息
+
 ```golang
 opqBot.Send(OPQBot.SendMsgPack{
 	SendType:   OPQBot.SendTypeTextMsg,
@@ -13,6 +14,18 @@ opqBot.Send(OPQBot.SendMsgPack{
 	ToUserUid:  packet.FromGroupID,
 	Content:    OPQBot.SendTypeTextMsgContent{Content: "成功赞了" + strconv.Itoa(success) + "次"},
 })
+```
+```
+	SendTypeTextMsg
+	SendTypePicMsgByUrl      
+	SendTypePicMsgByLocal     
+	SendTypePicMsgByMd5        
+	SendTypeVoiceByUrl           
+	SendTypeVoiceByLocal       
+	SendTypeXml                 
+	SendTypeJson                  
+	SendTypeForword            
+	SendTypeReplay            
 ```
 ### func (b *BotManager) Stop()
 停止机器人
