@@ -67,3 +67,79 @@ OPQBot.GroupSystemNotifyPack
 
 * EventNameOnConnected
 无
+
+#### 例子
+```golang
+	err = opqBot.AddEvent(OPQBot.EventNameOnFriendMessage, func(botQQ int64, packet OPQBot.FriendMsgPack) {
+		if packet.Content == "赞我" {
+			i, ok := ZanNote[packet.FromUin]
+			if ok {
+				if i == time.Now().Day() {
+					opqBot.Send(OPQBot.SendMsgPack{
+						SendType:   OPQBot.SendTypeTextMsg,
+						SendToType: OPQBot.SendToTypeFriend,
+						ToUserUid:  packet.FromUin,
+						Content:    OPQBot.SendTypeTextMsgContent{Content: "今日已赞!"},
+					})
+					return
+				}
+			}
+			opqBot.Send(OPQBot.SendMsgPack{
+				SendType:   OPQBot.SendTypeTextMsg,
+				SendToType: OPQBot.SendToTypeFriend,
+				ToUserUid:  packet.FromUin,
+				Content:    OPQBot.SendTypeTextMsgContent{Content: "正在赞请稍后！"},
+			})
+			success := opqBot.Zan(packet.FromUin, 50)
+			opqBot.Send(OPQBot.SendMsgPack{
+				SendType:   OPQBot.SendTypeTextMsg,
+				SendToType: OPQBot.SendToTypeFriend,
+				ToUserUid:  packet.FromUin,
+				Content:    OPQBot.SendTypeTextMsgContent{Content: "成功赞了" + strconv.Itoa(success) + "次"},
+			})
+			ZanNote[packet.FromUin] = time.Now().Day()
+			return
+		}
+		if c := strings.Split(packet.Content, " "); len(c) >= 2 {
+			if c[0] == "#查询" {
+				log.Println(c[1])
+				qq, err := strconv.ParseInt(c[1], 10, 64)
+				if err != nil {
+					opqBot.Send(OPQBot.SendMsgPack{
+						SendType:   OPQBot.SendTypeTextMsg,
+						SendToType: OPQBot.SendToTypeFriend,
+						ToUserUid:  packet.FromUin,
+						Content:    OPQBot.SendTypeTextMsgContent{Content: err.Error()},
+					})
+				}
+				user, err := opqBot.GetUserInfo(qq)
+				log.Println(user)
+				if err != nil {
+					opqBot.Send(OPQBot.SendMsgPack{
+						SendType:   OPQBot.SendTypeTextMsg,
+						SendToType: OPQBot.SendToTypeFriend,
+						ToUserUid:  packet.FromUin,
+						Content:    OPQBot.SendTypeTextMsgContent{Content: err.Error()},
+					})
+				} else {
+					var sex string
+					if user.Sex == 1 {
+						sex = "女"
+					} else {
+						sex = "男"
+					}
+					opqBot.Send(OPQBot.SendMsgPack{
+						SendType:   OPQBot.SendTypeTextMsg,
+						SendToType: OPQBot.SendToTypeFriend,
+						ToUserUid:  packet.FromUin,
+						Content:    OPQBot.SendTypeTextMsgContent{Content: fmt.Sprintf("用户:%s[%d]%s\n来自:%s\n年龄:%d\n被赞了:%d次\n", user.NickName, user.QQUin, sex, user.Province+user.City, user.Age, user.LikeNums)},
+					})
+				}
+			}
+		}
+		log.Println(botQQ, packet)
+	})
+	if err != nil {
+		log.Println(err.Error())
+	}
+```
