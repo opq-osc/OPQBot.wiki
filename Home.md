@@ -45,41 +45,20 @@ opqBot.Send(OPQBot.SendMsgPack{
 添加事件
 #### EventName及对应的结构
 
-* EventNameOnFriendMessage
-OPQBot.FriendMsgPack
-
-* EventNameOnGroupMessage
-OPQBot.GroupMsgPack
-
-* EventNameOnGroupJoin
-OPQBot.GroupJoinPack
-
-* EventNameOnGroupAdmin
-OPQBot.GroupAdminPack
-
-* EventNameOnGroupExit
-OPQBot.GroupExitPack
-
-* EventNameOnGroupExitSuccess
-OPQBot.GroupExitSuccessPack
-
-* EventNameOnGroupAdminSysNotify
-OPQBot.GroupAdminSysNotifyPack
-
-* EventNameOnGroupRevoke
-OPQBot.GroupRevokePack
-
-* EventNameOnGroupShut
-OPQBot.GroupShutPack
-
-* EventNameOnGroupSystemNotify
-OPQBot.GroupSystemNotifyPack
-
-* EventNameOnDisconnected
-无
-
-* EventNameOnConnected
-无
+|EventName|对应函数内参数的结构|
+|-|-|
+|EventNameOnFriendMessage|OPQBot.FriendMsgPack|
+|EventNameOnGroupMessage|OPQBot.GroupMsgPack|
+|EventNameOnGroupJoin|OPQBot.GroupJoinPack|
+|EventNameOnGroupAdmin|OPQBot.GroupAdminPack|
+|EventNameOnGroupExit|OPQBot.GroupExitPack|
+|EventNameOnGroupExitSuccess|OPQBot.GroupExitSuccessPack|
+|EventNameOnGroupAdminSysNotify|OPQBot.GroupAdminSysNotifyPack|
+|EventNameOnGroupRevoke|OPQBot.GroupRevokePack|
+|EventNameOnGroupShut|OPQBot.GroupShutPack|
+|EventNameOnGroupSystemNotify|OPQBot.GroupSystemNotifyPack|
+|EventNameOnDisconnected|无|
+|EventNameOnConnected|无|
 
 #### 例子
 ```golang
