@@ -10,23 +10,22 @@
 
 ```golang
 opqBot.Send(OPQBot.SendMsgPack{
-	SendType:   OPQBot.SendTypeTextMsg,
 	SendToType: OPQBot.SendToTypeGroup,
 	ToUserUid:  packet.FromGroupID,
 	Content:    OPQBot.SendTypeTextMsgContent{Content: "成功赞了" + strconv.Itoa(success) + "次"},
 })
 ```
 ```
-	SendTypeTextMsg
-	SendTypePicMsgByUrl      
-	SendTypePicMsgByLocal     
-	SendTypePicMsgByMd5        
-	SendTypeVoiceByUrl           
-	SendTypeVoiceByLocal       
-	SendTypeXml                 
-	SendTypeJson                  
-	SendTypeForword            
-	SendTypeReplay            
+	SendTypeTextMsgContent
+	SendTypePicMsgByUrlContent
+	SendTypePicMsgByLocalContent     
+	SendTypePicMsgByMd5Content        
+	SendTypeVoiceByUrlContent           
+	SendTypeVoiceByLocalContent       
+	SendTypeXmlContent                 
+	SendTypeJsonContent                  
+	SendTypeForwordContent            
+	SendTypeReplayContent            
 ```
 ### func (b *BotManager) Stop()
 停止机器人
@@ -69,7 +68,6 @@ opqBot.Send(OPQBot.SendMsgPack{
 			if ok {
 				if i == time.Now().Day() {
 					opqBot.Send(OPQBot.SendMsgPack{
-						SendType:   OPQBot.SendTypeTextMsg,
 						SendToType: OPQBot.SendToTypeFriend,
 						ToUserUid:  packet.FromUin,
 						Content:    OPQBot.SendTypeTextMsgContent{Content: "今日已赞!"},
@@ -78,14 +76,12 @@ opqBot.Send(OPQBot.SendMsgPack{
 				}
 			}
 			opqBot.Send(OPQBot.SendMsgPack{
-				SendType:   OPQBot.SendTypeTextMsg,
 				SendToType: OPQBot.SendToTypeFriend,
 				ToUserUid:  packet.FromUin,
 				Content:    OPQBot.SendTypeTextMsgContent{Content: "正在赞请稍后！"},
 			})
 			success := opqBot.Zan(packet.FromUin, 50)
 			opqBot.Send(OPQBot.SendMsgPack{
-				SendType:   OPQBot.SendTypeTextMsg,
 				SendToType: OPQBot.SendToTypeFriend,
 				ToUserUid:  packet.FromUin,
 				Content:    OPQBot.SendTypeTextMsgContent{Content: "成功赞了" + strconv.Itoa(success) + "次"},
@@ -99,7 +95,6 @@ opqBot.Send(OPQBot.SendMsgPack{
 				qq, err := strconv.ParseInt(c[1], 10, 64)
 				if err != nil {
 					opqBot.Send(OPQBot.SendMsgPack{
-						SendType:   OPQBot.SendTypeTextMsg,
 						SendToType: OPQBot.SendToTypeFriend,
 						ToUserUid:  packet.FromUin,
 						Content:    OPQBot.SendTypeTextMsgContent{Content: err.Error()},
@@ -109,7 +104,6 @@ opqBot.Send(OPQBot.SendMsgPack{
 				log.Println(user)
 				if err != nil {
 					opqBot.Send(OPQBot.SendMsgPack{
-						SendType:   OPQBot.SendTypeTextMsg,
 						SendToType: OPQBot.SendToTypeFriend,
 						ToUserUid:  packet.FromUin,
 						Content:    OPQBot.SendTypeTextMsgContent{Content: err.Error()},
@@ -122,7 +116,6 @@ opqBot.Send(OPQBot.SendMsgPack{
 						sex = "男"
 					}
 					opqBot.Send(OPQBot.SendMsgPack{
-						SendType:   OPQBot.SendTypeTextMsg,
 						SendToType: OPQBot.SendToTypeFriend,
 						ToUserUid:  packet.FromUin,
 						Content:    OPQBot.SendTypeTextMsgContent{Content: fmt.Sprintf("用户:%s[%d]%s\n来自:%s\n年龄:%d\n被赞了:%d次\n", user.NickName, user.QQUin, sex, user.Province+user.City, user.Age, user.LikeNums)},
