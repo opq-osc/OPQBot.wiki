@@ -6,7 +6,7 @@
 ### func (b *BotManager) Start() error
 启动机器人
 ### func (b *BotManager) Send(sendMsgPack SendMsgPack)
-将要发送的消息递送至发送消息管道，发送消息管道以1s一个的速度处理和发送消息
+将要发送的消息递送至发送消息管道，发送消息管道以1s一个的速度处理和发送消息 目前可以通过SetSendDelayed修改
 
 ```golang
 opqBot.Send(OPQBot.SendMsgPack{
