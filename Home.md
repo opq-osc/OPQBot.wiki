@@ -37,12 +37,14 @@ opqBot.Send(OPQBot.SendMsgPack{
 获取指定qq的用户信息
 ### func (b *BotManager) Zan(qq int64, num int) int
 赞某人`num`次,返回成功赞的次数 (不准确! 要获取准确信息请用`GetUserInfo`函数)
-### func (b *BotManager) At(qqs []int64) string
+### func MacroAt(qqs []int64) string
 返回At的宏
-### func (b *BotManager) AtAll() string
+### func MacroAtAll() string
 返回At所有人的宏
 ### func (b *BotManager) AddEvent(EventName string, f interface{}) error 
 添加事件
+### func (b *BotManager) SetSendDelayed(Millisecond int)
+设置发送消息的时延 单位毫秒 默认1000
 #### EventName及对应的结构
 
 |EventName|对应函数内参数的结构|
