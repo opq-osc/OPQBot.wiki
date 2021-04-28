@@ -1,5 +1,4 @@
 # OPQBot
-[TOC]
 ## 相关函数
 ### func NewBotManager(QQ int64, OPQUrl string) BotManager
 获取BotManager对象，初始化机器人
